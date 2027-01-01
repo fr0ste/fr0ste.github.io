@@ -93,7 +93,7 @@ body::after {
 body.panel-open::after { opacity: 1; }
 body #panel {
   --tinta: #2c2217; --tinta-suave: #6a5840; --tinta-viva: #94500f; --linea: rgba(92, 70, 40, 0.28);
-  top: 50%; left: 50%; right: auto; bottom: auto; width: min(680px, 92vw); max-height: 86vh; height: auto;
+  top: 50%; left: 50%; right: auto; bottom: auto; width: min(680px, 92vw); max-height: 86vh; max-height: 86dvh; height: auto; /* dvh: the height actually visible between the phone browser's bars */
   padding: 58px 58px 46px; color: var(--tinta); border: 0;
   border-radius: 5px 14px 7px 12px / 12px 6px 14px 8px;
   background:
@@ -135,7 +135,7 @@ form.letter input:focus, form.letter textarea:focus { border-color: var(--tinta-
 .chips li:not(:last-child)::after { content: ' -'; color: var(--tinta-suave); } /* the dash stays at the end of a line, never opens one */
 
 @media (max-width: 720px) {
-  body #panel { width: 94vw; max-height: 84vh; padding: 52px 22px 28px; }
+  body #panel { width: 94vw; max-height: 82vh; max-height: calc(100dvh - 40px); padding: 52px 22px 28px; }
   #panel h2 { font-size: 32px; }
 }
 
