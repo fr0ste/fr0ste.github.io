@@ -171,3 +171,15 @@ body:has(#travel-tip.show) #travel-btn { animation: beckon 2.4s ease-in-out infi
   #travel-tip.show .draw { animation: none; stroke-dashoffset: 0; }
   body:has(#travel-tip.show) #travel-btn { animation: none; box-shadow: 0 0 0 3px rgba(242, 165, 65, 0.3); }
 }
+
+/* Phones: both tips at once don't fit side by side. Stack each arrow over its text and give each half the width. */
+@media (pointer: coarse), (max-width: 720px) {
+  #skip-tip, #travel-tip { flex-direction: column; gap: 2px; }
+  #skip-tip { left: 18px; }
+  #travel-tip { right: 18px; align-items: flex-end; }
+  #travel-tip svg { order: -1; }
+  #skip-tip svg, #travel-tip svg { width: 54px; height: 40px; }
+  #skip-tip p, #travel-tip p { margin: 0; max-width: calc(50vw - 30px); font-size: 15px; }
+  #skip-tip p { padding-left: 14px; }
+  #travel-tip p { padding-right: 10px; text-align: right; }
+}
