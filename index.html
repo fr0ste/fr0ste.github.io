@@ -1,405 +1,788 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joel Figueroa · El refugio</title>
+<meta name="description" content="Portafolio de Joel Figueroa Martínez, licenciado en Informática. Camina por la tormenta hasta la cabaña del mago." />
+<link rel="icon" href="favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./cabana/ui.css" />
+<link rel="stylesheet" href="./mundo/mundo.css" />
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="storm" aria-hidden="true"></div>
 
-    <title>Froste's portfolio - Index</title>
-    <meta content="" name="description" />
-    <meta content="" name="keywords" />
+<button id="skip" hidden>Saltar al refugio</button>
+<div id="travel-tip" aria-hidden="true">
+  <p>¿Solo quieres la información? Aquí está todo resumido, sin caminar.</p>
+  <svg viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" d="M6 54 C 30 54, 64 48, 76 12" /><path d="M69 20 76 10 83 19" />
+  </svg>
+</div>
+<div id="skip-tip" aria-hidden="true">
+  <svg viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" d="M84 54 C 60 54, 26 48, 14 12" /><path d="M7 20 14 10 21 19" />
+  </svg>
+  <p>¿Con prisa? Salta el camino y entra directo a la cabaña.</p>
+</div>
+<nav id="objects-nav" aria-label="Objetos de la cabaña">
+  <button data-open="mago">Hablar con el mago</button>
+  <button data-open="mesa">Ver las misiones</button>
+  <button data-open="grimorio">Abrir el grimorio</button>
+  <button data-open="ventana">Enviar un mensaje</button>
+</nav>
 
-    <!-- Favicons -->
-    <link href="assets/img/favicon.png" rel="icon" />
-    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+<button id="sound-btn" aria-pressed="true" aria-label="Silenciar el sonido">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke-linejoin="round" />
+    <path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5" />
+  </svg>
+</button>
+<button id="travel-btn" aria-label="Viaje rápido: ver el resumen">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.5" /><path d="M15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6Z" fill="currentColor" stroke-linejoin="round" />
+  </svg><span>Viaje rápido</span>
+</button>
 
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i"
-      rel="stylesheet"
-    />
-
-    <!-- Vendor CSS Files -->
-    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
-    <link
-      href="assets/vendor/bootstrap/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="assets/vendor/bootstrap-icons/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
-    <link
-      href="assets/vendor/glightbox/css/glightbox.min.css"
-      rel="stylesheet"
-    />
-    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
-
-    <!-- Template Main CSS File -->
-    <link href="assets/css/style.css" rel="stylesheet" />
-
-    <!-- =======================================================
-  * Template Name: MyResume
-  * Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
-  * Updated: Mar 17 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-  </head>
-
-  <body>
-      <!-- ======= Mobile nav toggle button ======= -->
-  <!-- <button type="button" class="mobile-nav-toggle d-xl-none"><i class="bi bi-list mobile-nav-toggle"></i></button> -->
-  <i class="bi bi-list mobile-nav-toggle d-lg-none"></i>
-  <!-- ======= Header ======= -->
-  <header id="header" class="d-flex flex-column justify-content-center">
-
-    <nav id="navbar" class="navbar nav-menu">
-      <ul>
-        <li>
-          <a href="#hero" class="nav-link scrollto active"
-            ><i class="bx bx-home"></i> <span>Inicio</span></a
-          >
-        </li>
-        <li>
-          <a href="#about" class="nav-link scrollto"
-            ><i class="bx bx-user"></i> <span>Acerca de mí</span></a
-          >
-        </li>
-        <li>
-          <a href="#resume" class="nav-link scrollto"
-            ><i class="bx bx-file-blank"></i> <span>CV</span></a
-          >
-        </li>
-        <!-- <li>
-          <a href="#portfolio" class="nav-link scrollto"
-            ><i class="bx bx-book-content"></i> <span>Portfolio</span></a
-          >
-        </li> -->
-        <li>
-          <a href="#contact" class="nav-link scrollto"
-            ><i class="bx bx-envelope"></i> <span>Contacto</span></a
-          >
-        </li>
-      </ul>
-    </nav><!-- .nav-menu -->
-  </header>
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center">
-    <div class="container" data-aos="zoom-in" data-aos-delay="100">
-      <h1>Hola soy Froste</h1>
-      <p>
-        y soy
-        <span
-          class="typed"
-          data-typed-items="Desarrollador, Desarrollador Fullstack, Desarrollador Backend, Desarrollador Frontend, Ingeniero de Software"
-        ></span>
-      </p>
-      <div class="social-links">
-        <a target="_blank" href="https://github.com/fr0ste" class="github"
-          ><i class="bx bxl-github"></i
-        ></a>
-        <a target="_blank" href="https://www.linkedin.com/in/froste-dev" class="linkedin"
-          ><i class="bx bxl-linkedin"></i
-        ></a>
-      </div>
-    </div>
-  </section>
-  <!-- End Hero -->
-  
-
-    <main id="main">
-      <!-- ======= About Section ======= -->
-      <section id="about" class="about" style="background-color: #000308">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Acerca de mi</h2>
-            <p>
-              Soy Joel, un desarrollador backend con experiencia en el diseño e implementación de arquitecturas limpias, seguridad con JWT y Keycloak, automatización con CI/CD, y despliegue en entornos on-premise.
-            </p>                       
-          </div>
-
-          <div class="row">
-            <div class="col-lg-4">
-              <img src="assets/img/logo.png" class="img-fluid" alt="" />
-            </div>
-            <div class="col-lg-8 pt-4 pt-lg-0 content">
-              <h3>Desarrollador web.</h3>
-              <p class="fst-italic">
-                Como programador web, tengo experiencia tanto en el desarrollo
-                Front-End como en el Back-End. Me desenvuelvo con soltura en una
-                variedad de tecnologías y herramientas fundamentales para la
-                creación de aplicaciones web. En el ámbito del Back-End, he
-                trabajado extensamente con lenguajes como Java, TypeScript, JavaScript, PHP, además de tener experiencia con bases de datos relacionales como MySQL, PostgreSQL y MariaDB.
-              </p>
-              <div class="row">
-                <div class="col-lg-6">
-                  <ul>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Teléfono:</strong> <span>+52 564 898 8402</span>
-                    </li>
-                  </ul>
-                </div>
-                <div class="col-lg-6">
-                  <ul>
-                    <li>
-                      <i class="bi bi-chevron-right"></i>
-                      <strong>Correo:</strong>
-                      <span>figueroamartinezjoelfrancisco@gmail.com</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <p>
-                Estoy emocionado por seguir creciendo como desarrollador,
-                aprendiendo nuevas tecnologías y enfrentando proyectos
-                apasionantes. Siempre estoy abierto a nuevas oportunidades y
-                desafíos que me permitan aplicar mis habilidades y seguir
-                aprendiendo en el proceso.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- End About Section -->
-
-      <!-- ======= Skills Section ======= -->
-      <section id="skills" class="skills section-bg">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Habilidades</h2>
-          </div>
-          <div class="row skills-content">
-            <div class="col-lg-6">
-              <h4>Backend</h4>
-              <span class="skill">Java / Kotlin / Spring Boot / Spring Security</span>
-              <span class="skill">Groovy / Grails / </span>
-              <span class="skill">NestJS / TypeORM / </span>
-              <span class="skill">PHP / Laravel / </span>
-              <span class="skill">JWT / Keycloak</span>
-            </div>
-          
-            <div class="col-lg-6">
-              <h4>DevOps & Infraestructura</h4>
-              <span class="skill">Docker / Docker Compose / Docker Swarm /</span>
-              <span class="skill">Nginx / </span>
-              <span class="skill">Linux / </span>
-              <span class="skill">CI/CD (GitHub Actions, Bitbucket Pipelines)</span>
-            </div>
-          
-            <div class="col-lg-6">
-              <h4>Bases de Datos</h4>
-              <span class="skill">MySQL / </span>
-              <span class="skill">PostgreSQL / </span>
-              <span class="skill">MariaDB / </span>
-              <span class="skill">JPA / Hibernate</span>
-            </div>
-          
-            <div class="col-lg-6">
-              <h4>Frontend</h4>
-              <span class="skill">HTML / CSS / JavaScript / TypeScript / </span>
-              <span class="skill">Angular</span>
-            </div>
-          </div>          
-        </div>
-      </section>
-      <!-- End Skills Section -->
-
-<!-- ======= Resume Section ======= -->
-<section id="resume" class="resume">
-  <div class="container" data-aos="fade-up">
-    <div class="section-title">
-      <h2>CV</h2>
-    </div>
-
-    <div class="row">
-      <!-- Columna izquierda -->
-      <div class="col-lg-6">
-        <h3 class="resume-title">Resumen</h3>
-        <div class="resume-item pb-0">
-          <h4>Joel Francisco Figueroa Martínez</h4>
-          <p>
-            <em>
-              Desarrollador Fullstack con experiencia en programación frontend, diseño de APIs REST seguras, arquitectura limpia, automatización con CI/CD. Líder técnico en proyectos institucionales de alto impacto con enfoque en seguridad, modelado de datos y buenas prácticas de desarrollo.
-            </em>
-          </p>
-          <ul>
-            <li>📧 figueroamartinezjoelfrancisco@gmail.com</li>
-          </ul>
-        </div>
-
-        <h3 class="resume-title">Educación</h3>
-        <div class="resume-item">
-          <h4>Licenciatura en Informática</h4>
-          <h5>2019 - Actualidad</h5>
-          <p><em>Universidad de la Sierra Sur</em></p>
-          <p>He desarrollado proyectos reales durante mi formación, consolidando habilidades técnicas y de liderazgo en desarrollo web fullstack, diseño de bases de datos relacionales y metodologías ágiles.</p>
-        </div>
-
-        <div class="resume-item">
-          <h4>Certificación en UX Design</h4>
-          <h5>Nov 2022 - Mar 2023</h5>
-          <p><em>Google</em></p>
-          <p>Estudié diseño centrado en el usuario, prototipado, investigación y pruebas con usuarios. Completé 3 proyectos que priorizan la experiencia y accesibilidad.</p>
-        </div>
-      </div>
-
-      <!-- Columna derecha -->
-      <div class="col-lg-6">
-        <h3 class="resume-title">Experiencia Profesional</h3>
-
-        <div class="resume-item">
-          <h4>Desarrollador Backend</h4>
-          <h5>Jul 2024 - Sep 2024</h5>
-          <p><em>Meltsan Solutions</em></p>
-          <ul>  
-            <li><strong>Responsabilidades técnicas: </strong>Desarrollé servicios para un microservicio de seguridad utilizando Kotlin y Spring
-              Framework. Conﬁguré autenticación/autorización mediante Keycloak y apoyé al equipo DevOps en pipelines de
-              CI/CD usando Gradle.</li>
-            <li><strong>Colaboración: </strong> Coordiné con el líder de proyecto y el equipo FrontEnd para alinear funcionalidades, y brindé soporte
-              técnico en la integración de seguridad y despliegue.</li>
-            <li><strong>Resultados: </strong> Autenticación segura integrada de forma ágil, cumpliendo tiempos del proyecto.</li>
-            <li><strong>Stack: </strong> Spring Framework, JPA, Kotlin, MySQL, Git, GitHub, GitHub Actions, Keycloak, Postman, Gradle.</li>
-          </ul>
-        </div>
-
-        <div class="resume-item">
-          <h4>Desarrollador Backend</h4>
-          <h5>Jul 2023 - Sep 2023</h5>
-          <p><em>Sys Technology and Innovation</em></p>
-          <ul>
-            <li><strong>Responsabilidades técnicas: </strong>Implementé una arquitectura REST con Grails desde cero; desarrollé algoritmos para inserción masiva de datos desde Excel a MySQL; automatización de análisis estadístico.</li>
-            <li><strong>Colaboración: </strong>Coordinación con equipo frontend para integración de servicios; entrega de soluciones alineadas a requerimientos gubernamentales.</li>
-            <li><strong>Resultados: </strong>Automatización que redujo tiempo manual y habilitó generación de mapas estadísticos.</li>
-            <li><strong>Stack: </strong>Groovy, Spring Framework, JPA, MySQL, Bitbucket, Postman.</li>
-          </ul>
-        </div>
-
-        <div class="resume-item">
-          <h4>Líder Técnico - Proyecto UnsiSmile</h4>
-          <h5>Actualmente</h5>
-          <p><em>Universidad de la Sierra Sur</em></p>
-          <ul>
-            <li><strong>Responsabilidades técnicas: </strong>Diseñé una arquitectura basada en Clean Architecture y modelo en capas para una
-              aplicación de gestión de expedientes clínicos. Implementé seguridad con JWT, contenedores Docker, y despliegue en infraestructura on-premise con Docker Swarm.</li>
-            <li><strong>Colaboración: </strong>Lideré requerimientos con usuarios finales (clínica), gestioné el backlog con Jira Automation y metodologías ágiles.</li>
-            <li><strong>Resultados: </strong>Sistema estable para +700 usuarios, reducción de papel, mayor eficiencia y reconocimiento institucional.</li>
-            <li><strong>Stack: </strong>Java, Spring Boot, Spring Security, JPA, MariaDB, Docker, GitHub, Jira, Postman.</li>
-          </ul>
-        </div>
-
-        <div class="resume-item">
-          <h4>Desarrollador Fullstack - Unsis-Clubs</h4>
-          <h5>2023</h5>
-          <p><em>Universidad de la Sierra Sur</em></p>
-          <ul>
-            <li><strong>Responsabilidades técnicas: </strong>Desarrollo web con Laravel, diseño del modelo de datos, implementación de middlewares de seguridad.</li>
-            <li><strong>Colaboración: </strong>Proyecto en equipo con entrega institucional formal y propuesta de adopción.</li>
-            <li><strong>Resultados: </strong>Aplicación web para gestión de clubes estudiantiles, con funcionalidades de registro, gestión de eventos y comunicación.</li>
-            <li><strong>Stack:</strong> Laravel, PHP, MySQL, Composer, GitHub.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<div id="label" aria-hidden="true"></div>
+<button id="prompt" tabindex="-1"></button>
+<p id="hint"></p>
+<div id="coach" aria-live="polite" hidden>
+  <div class="keys" aria-hidden="true">
+    <kbd data-k="up">↑</kbd><kbd data-k="left">←</kbd><kbd data-k="down">↓</kbd><kbd data-k="right">→</kbd>
   </div>
+  <p class="desk">Muévete con las flechas o WASD<br><span>o haz clic en el suelo</span></p>
+  <div class="tap" aria-hidden="true"><i></i></div>
+  <p class="touch">Toca el suelo para caminar<br><span>o mantén el dedo para guiarlo</span></p>
+</div>
+
+<section id="dialog" class="dialog" hidden aria-live="polite">
+  <p class="speaker"></p>
+  <p class="line"></p>
+  <button class="continue" hidden>Continuar</button>
+  <ul class="options"></ul>
 </section>
-<!-- End Resume Section -->
 
+<aside id="panel" aria-live="polite">
+  <button class="close">Cerrar</button>
+  <div class="body"></div>
+</aside>
 
-      <section id="portfolio" class="portfolio section-bg">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Portfolio</h2>
-          </div>
-          <div class="col-lg-6 col-md-6 portfolio-item mx-auto">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/unsismile.png" class="img-fluid" alt="UnsiSmile" />
-              <div class="portfolio-info">
-                <h4>UnsiSmile</h4>
-                <p>Digitalización de expedientes clínicos para clínica universitaria de odontología</p>
-                <a href="unsismile-details.html" title="Ver detalles del proyecto"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-            
-          </div>
-      </section>
-      <!-- End Portfolio Section -->
+<div id="travel" role="dialog" aria-label="Viaje rápido"></div>
+<div id="fade"></div>
 
-      <!-- ======= Contact Section ======= -->
-      <section id="contact" class="contact">
-        <div class="container" data-aos="fade-up">
-          <div class="section-title">
-            <h2>Contacto</h2>
-          </div>
-          <div class="row mt-1 justify-content-center">
-            <div class="col-lg-12">
-              <div class="info">
-                <div class="email">
-                  <i class="bi bi-envelope"></i>
-                  <h4>Correo:</h4>
-                  <p>figueroamartinezjoelfrancisco@gmail.com</p>
-                </div>
-              </div>
-            </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- End Contact Section -->
-    </main>
-    <!-- End #main -->
+<script type="module">
+import * as THREE from 'three';
+import { buildCabin } from './cabana/cabin.js';
+import { initUI } from './cabana/ui.js';
+import { HOTSPOT_LABELS, INTRO, PERSON } from './cabana/content.js';
+import { createAudio } from './mundo/audio.js';
+import { buildTraveler } from './viajero/traveler.js';
+import { createControls } from './viajero/controls.js';
+import { buildWizard } from './mago/wizard.js';
+import { buildLantern, hangUpright } from './mago/lantern.js';
+import { buildExterior, START, GUIDE_START, GUIDE_PATH, DOOR_SPAWN } from './mundo/forest.js';
 
-    <!-- ======= Footer ======= -->
-    <footer id="footer">
-      <div class="container">
-        <h3>Joel Francisco Figueroa Martinez</h3>
-        <p>
-          El secreto del éxito es persistencia por la meta. (Benjamín Disraeli)
-        </p>
-        <div class="social-links">
-          <a href="https://github.com/fr0ste" class="facebook"
-            ><i class="bx bxl-github"></i
-          ></a>
-          <a href="https://www.linkedin.com/in/froste-dev" class="instagram"
-            ><i class="bx bxl-linkedin"></i
-          ></a>
-        </div>
-        <div class="copyright">
-          &copy; Copyright <strong><span>MyResume</span></strong
-          >. All Rights Reserved
-        </div>
-        <div class="credits">
-          <!-- All the links in the footer should remain intact. -->
-          <!-- You can delete the links only if you purchased the pro version. -->
-          <!-- Licensing information: [license-url] -->
-          <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/ -->
-          Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-        </div>
-      </div>
-    </footer>
-    <!-- End Footer -->
+const params = new URLSearchParams(location.search);
+const coarse = matchMedia('(pointer: coarse)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const snap = params.has('foco') || params.has('x') || reduceMotion; // screenshots and reduced motion: no camera easing
+if (params.has('foco')) document.body.classList.add('snap');
 
-    <div id="preloader"></div>
-    <a
-      href="#"
-      class="back-to-top d-flex align-items-center justify-content-center"
-      ><i class="bi bi-arrow-up-short"></i
-    ></a>
+// ---------- renderer, scene, camera ----------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 2.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
 
-    <!-- Vendor JS Files -->
-    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-    <script src="assets/vendor/aos/aos.js"></script>
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-    <script src="assets/vendor/typed.js/typed.umd.js"></script>
-    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-    <script src="assets/vendor/php-email-form/validate.js"></script>
-    <!-- Template Main JS File -->
-    <script src="assets/js/main.js"></script>
-  </body>
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+const DIR = new THREE.Vector3(1, 0.88, 1).normalize();
+const cam = { target: new THREE.Vector3(), view: 6.4, zoom: 1 };
+function resize() { renderer.setSize(innerWidth, innerHeight); }
+addEventListener('resize', resize);
+resize();
+function placeCamera() {
+  const aspect = innerWidth / innerHeight;
+  const h = aspect < 1 ? cam.view * 0.8 / aspect : cam.view; // phones: closer, the camera follows more
+  Object.assign(camera, { left: -h * aspect / 2, right: h * aspect / 2, top: h / 2, bottom: -h / 2, zoom: cam.zoom });
+  camera.position.copy(cam.target).addScaledVector(DIR, 30);
+  camera.lookAt(cam.target);
+  camera.updateProjectionMatrix();
+  return h;
+}
+
+// ---------- two areas, each with its own light rig ----------
+const outside = buildExterior(scene);
+const outLights = new THREE.Group();
+outLights.add(new THREE.HemisphereLight('#7f97c4', '#2a3550', 2.4));
+const moonOut = new THREE.DirectionalLight('#a9c2ea', 2.4);
+moonOut.castShadow = true;
+moonOut.shadow.mapSize.set(2048, 2048);
+Object.assign(moonOut.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 45 });
+moonOut.shadow.bias = -0.0006;
+outLights.add(moonOut, moonOut.target);
+scene.add(outLights);
+
+const mapTexture = new THREE.TextureLoader().load(new URL('./cabana/mapa.jpg', import.meta.url).href);
+mapTexture.colorSpace = THREE.SRGBColorSpace;
+const cabin = buildCabin(scene, { mapTexture });
+const sound = createAudio({ button: document.getElementById('sound-btn') });
+{ // sounds on state changes: the grimoire opening or closing
+  const set = cabin.setBook.bind(cabin); let open = false;
+  cabin.setBook = v => { if (v !== open) sound.play(v ? 'grimorio-abrir' : 'grimorio-cerrar'); open = v; set(v); };
+}
+const byId = Object.fromEntries(cabin.hotspots.map(h => [h.id, h]));
+const inLights = new THREE.Group();
+inLights.add(new THREE.HemisphereLight('#7890bd', '#182033', 2.6));
+const moonIn = new THREE.DirectionalLight('#8fb0e0', 3.2);
+moonIn.position.set(-7, 6, -2.5);
+moonIn.target.position.set(0, 0, -0.6);
+moonIn.castShadow = true;
+moonIn.shadow.mapSize.set(2048, 2048);
+Object.assign(moonIn.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 25 });
+moonIn.shadow.bias = -0.0008;
+const fillIn = new THREE.DirectionalLight('#7d93bf', 0.9);
+fillIn.position.set(6, 5, 7);
+inLights.add(moonIn, moonIn.target, fillIn);
+scene.add(inLights);
+
+// Full-screen interior: no floating diorama. The slab goes; floor and back walls run on past
+// the frame into darkness, so the room reads as a corner of the cabin, not a box in a void.
+cabin.root.traverse(o => { if (o.isMesh && Math.abs(o.position.y + 0.22) < 0.01 && o.geometry.parameters?.width > 4.5) o.visible = false; });
+{
+  const dark = c => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.95 });
+  const ext = new THREE.Group();
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), dark('#1a2130'));
+  floor.position.set(0, -0.02, 0); floor.receiveShadow = true; ext.add(floor);
+  const LOG = ['#243049', '#20293e', '#283551'];
+  const logs = (axis, at, from, to) => {
+    for (let i = 0; i < 9; i++) {
+      const len = to - from, y = 0.13 + i * 0.27;
+      const g = new THREE.CylinderGeometry(0.15, 0.15, len, 7).rotateZ(Math.PI / 2);
+      if (axis === 'z') g.rotateY(Math.PI / 2);
+      const m = new THREE.Mesh(g, dark(LOG[i % 3]));
+      m.position.set(axis === 'x' ? (from + to) / 2 : at, y, axis === 'x' ? at : (from + to) / 2);
+      m.castShadow = m.receiveShadow = true; ext.add(m);
+    }
+  };
+  logs('x', -2.02, 2.17, 14);   // back wall continues to the right
+  logs('z', -2.02, 2.17, 14);   // and to the left
+  logs('x', -2.02, -14, -2.17); // behind the corner, for wide screens
+  logs('z', -2.02, -14, -2.17);
+  cabin.root.add(ext);
+}
+
+// Invisible floor the pointer can hit inside the cabin.
+const floorIn = new THREE.Mesh(new THREE.PlaneGeometry(4, 4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+floorIn.position.y = 0.03;
+cabin.root.add(floorIn);
+
+// The interior door swings on a hinge; the snow drift stays put.
+const doorIn = cabin.root.getObjectByName('puerta');
+const doorPivotIn = new THREE.Group();
+doorPivotIn.position.set(-0.7, 0, -1.94);
+cabin.root.add(doorPivotIn);
+for (const c of [...doorIn.children]) {
+  if (c.position.y < 0.1) continue;
+  c.position.x += 0.7; c.position.z += 1.94;
+  doorPivotIn.add(c);
+}
+let doorInOpen = 0, doorInGoal = 0;
+
+// Interior collisions, interaction spots and bounds.
+const IN = {
+  walls: [
+    { ax: -2, az: -2, bx: -2, bz: 2, r: 0.15 },
+    { ax: -2, az: -2, bx: -0.75, bz: -2, r: 0.15 }, { ax: 0.35, az: -2, bx: 2, bz: -2, r: 0.15 },
+    { ax: -1.15, az: -0.15, bx: -1.15, bz: 1.15, r: 0.1 }, { ax: -2, az: -0.2, bx: -1.15, bz: -0.2, r: 0.12 }, // fireplace: side and front face
+    { ax: 0.45, az: -1.5, bx: 1.65, bz: -1.5, r: 0.12 },
+    { ax: 0.05, az: 0.4, bx: 0.85, bz: 0.4, r: 0.45 }, // table: rounded box x -0.4..1.3, z -0.05..0.85
+    { ax: -1.9, az: 1.72, bx: -1.4, bz: 1.72, r: 0.18 },
+  ],
+  obstacles: [
+    { x: -1.45, z: -1.55, r: 0.32 }, { x: 1.65, z: -0.8, r: 0.25 }, { x: 1.35, z: 1.45, r: 0.22 }, { x: -0.75, z: 1.3, r: 0.36 },
+  ],
+  bounds: { minX: -1.82, maxX: 1.92, minZ: -1.78, maxZ: 1.92 },
+  spawn: new THREE.Vector3(-0.2, 0, -1.1),
+};
+const OUT = { walls: outside.walls, obstacles: outside.obstacles, bounds: { minX: -10, maxX: 10, minZ: -3.2, maxZ: 13.5 } };
+
+// How close is close enough to use each object, and where to stand when walking to it.
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const SPOTS = {
+  mago: { near: p => Math.hypot(p.x + 0.75, p.z - 1.3) < 1.15, stand: p => (p.x < 0.4 && p.z < 1.0 ? new THREE.Vector3(-0.66, 0, 0.55) : new THREE.Vector3(0.1, 0, 1.25)), // beside him, never between him and the camera
+    face: new THREE.Vector3(-0.75, 0, 1.3), verb: 'Hablar con el mago', dist: p => Math.hypot(p.x + 0.75, p.z - 1.3) },
+  mesa: {
+    near: p => Math.hypot(p.x - clamp(p.x, -0.4, 1.3), p.z - clamp(p.z, -0.05, 0.85)) < 0.55,
+    stand: p => { // closest edge of the table, a step away
+      const x = clamp(p.x, -0.25, 1.15), z = clamp(p.z, 0.05, 0.75);
+      const dx = p.x - x, dz = p.z - z, d = Math.hypot(dx, dz) || 1;
+      const sz = Math.abs(dz) >= Math.abs(dx) ? Math.sign(dz || 1) : 0;
+      return sz ? new THREE.Vector3(x, 0, sz > 0 ? 1.15 : -0.35) : new THREE.Vector3(dx > 0 ? 1.68 : -0.72, 0, z);
+    },
+    face: new THREE.Vector3(0.45, 0, 0.4), verb: 'Ver las misiones',
+    dist: p => Math.hypot(p.x - clamp(p.x, -0.4, 1.3), p.z - clamp(p.z, -0.05, 0.85)) + 0.45,
+  },
+  grimorio: { near: p => Math.hypot(p.x - 1.65, p.z + 0.8) < 0.95, stand: () => new THREE.Vector3(1.15, 0, -0.3), face: new THREE.Vector3(1.65, 0, -0.8), verb: 'Leer el grimorio', dist: p => Math.hypot(p.x - 1.65, p.z + 0.8) },
+  ventana: { near: p => Math.hypot(p.x + 2, p.z + 1.0) < 1.25, stand: () => new THREE.Vector3(-1.05, 0, -1.15), face: new THREE.Vector3(-1.72, 0, -0.88), verb: 'Escribir al cuervo', dist: p => Math.hypot(p.x + 2, p.z + 1.0) },
+};
+
+// ---------- the traveler ----------
+const traveler = buildTraveler();
+scene.add(traveler.root);
+const travLight = traveler.lantern.getObjectByName('linterna_luz');
+const LANTERN = { fuera: { intensity: 7, distance: 7 }, dentro: { intensity: 1.6, distance: 3 } };
+
+const walls = [], obstacles = [], bounds = { ...OUT.bounds };
+let area = null;
+let pendingOpen = null; // { id, mission } when walking toward an object that was clicked
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+function pickAt(e) {
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const root = area === 'dentro' ? cabin.root : outside.group;
+  return raycaster.intersectObject(root, true).find(h => h.object.isMesh && h.face && h.object !== floorIn && h.object.material.opacity !== 0);
+}
+function missionOf(obj) { for (let o = obj; o; o = o.parent) if (o.userData.mission) return o.userData.mission; }
+
+// Inside, a straight walk that would cross the table goes around it through the nearer aisle.
+function route(from, to) {
+  if (area !== 'dentro') return [to];
+  const crosses = (from.z - 0.4) * (to.z - 0.4) < 0 && (() => {
+    const t = (0.4 - from.z) / (to.z - from.z), x = from.x + (to.x - from.x) * t;
+    return x > -0.58 && x < 1.48;
+  })();
+  if (!crosses) return [to];
+  const aisles = [new THREE.Vector3(-0.72, 0, 0.4), new THREE.Vector3(1.7, 0, 0.4)];
+  const cost = a => from.distanceTo(a) + a.distanceTo(to);
+  const via = cost(aisles[0]) < cost(aisles[1]) ? aisles[0] : aisles[1];
+  // Approach the aisle head-on so the traveler doesn't graze the table corner.
+  const side = Math.sign(from.z - 0.4);
+  return [via.clone().setZ(0.4 + side * 0.55), via, to];
+}
+
+const controls = createControls({
+  camera, dom: renderer.domElement, rig: traveler, walls, obstacles, bounds, route,
+  ground: () => (area === 'dentro' ? floorIn : outside.ground),
+  onPick(e) {
+    const hit = pickAt(e);
+    if (area === 'dentro') {
+      const h = hit?.object.userData.hotspot;
+      if (!h) return false;
+      const spot = SPOTS[h.id];
+      if (spot.near(traveler.root.position)) { ui.open(h.id, { mission: missionOf(hit.object) }); return true; }
+      pendingOpen = { id: h.id, mission: missionOf(hit.object) };
+      controls.goTo(spot.stand(traveler.root.position));
+      return true;
+    }
+    // Outside: clicking the cabin walks to the door; clicking the guide hears a word.
+    if (hit && isGuide(hit.object)) { guideSpeaks(); return true; }
+    if (hit && hit.object !== outside.ground && outside.doorCenter.distanceTo(hit.point) < 3) { controls.goTo(new THREE.Vector3(-0.8, 0, -2.4)); return true; }
+    return false;
+  },
+});
+
+function setArea(next) {
+  area = next;
+  sound.setInside(next === 'dentro');
+  const inside = next === 'dentro';
+  outside.group.visible = outLights.visible = !inside;
+  cabin.root.visible = inLights.visible = inside;
+  const src = inside ? IN : OUT;
+  walls.splice(0, walls.length, ...src.walls);
+  obstacles.splice(0, obstacles.length, ...src.obstacles);
+  Object.assign(bounds, src.bounds);
+  Object.assign(travLight, LANTERN[next]);
+  travLight.userData.base = LANTERN[next].intensity;
+  scene.background = new THREE.Color(inside ? '#070b14' : '#101a2c');
+  scene.fog = inside ? new THREE.Fog('#070b14', 31.5, 37) : new THREE.Fog('#101a2c', 20, 38);
+  snow.visible = prints.visible = !inside;
+  stormEl.hidden = inside;
+  guide.obj.visible = !inside && guide.state !== 'dentro';
+  document.getElementById('skip').hidden = inside;
+  if (inside || guide.state === 'dentro') setHint(inside // on the first walk the coach panel teaches this instead
+    ? (coarse ? 'Toca lo que brilla para ir hacia ello.' : 'Haz clic en lo que brilla, o acércate y pulsa E.')
+    : (coarse ? 'Toca el suelo para caminar.' : 'Camina con WASD o las flechas, o haz clic donde quieras ir.'));
+}
+
+// ---------- the guide (the wizard, outside in the storm) ----------
+const guide = { obj: buildWizard({ pose: 'escena' }), state: 'espera', i: 0, phase: 0, moving: 0 };
+guide.obj.position.copy(GUIDE_START);
+guide.obj.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+guide.lantern = buildLantern();
+guide.obj.getObjectByName('mago_mano_der').add(guide.lantern);
+Object.assign(guide.lantern.getObjectByName('linterna_luz'), { intensity: 9, distance: 6, decay: 1.4 });
+scene.add(guide.obj);
+const isGuide = o => { for (; o; o = o.parent) if (o === guide.obj) return true; return false; };
+function guideSpeaks() {
+  if (guide.state === 'espera') return startIntro();
+  ui.say({ speaker: 'El Mago', lines: ['Sigue mi farol. La cabaña está cerca.'], options: [] });
+}
+function updateGuide(dt, t) {
+  const g = guide.obj, me = traveler.root.position;
+  let moving = false;
+  if (guide.state === 'guia') {
+    const goal = GUIDE_PATH[guide.i];
+    if (!goal) { guide.state = 'dentro'; g.visible = false; return; }
+    const lead = g.position.distanceTo(me);
+    const last = guide.i >= GUIDE_PATH.length - 2;
+    if (lead < 3.6 || last) {
+      const d = goal.clone().sub(g.position).setY(0);
+      const dist = d.length();
+      if (dist < 0.08) {
+        guide.i++;
+        if (guide.i === GUIDE_PATH.length - 1) outside.setDoor(true);
+        if (guide.i >= GUIDE_PATH.length) { guide.state = 'dentro'; g.visible = false; setTimeout(() => { if (area === 'fuera' && !outside.nearDoor(traveler.root.position)) outside.setDoor(false); }, 1200); }
+      } else {
+        g.position.addScaledVector(d.normalize(), Math.min(dist, 1.35 * dt));
+        const want = Math.atan2(d.x, d.z);
+        g.rotation.y += Math.atan2(Math.sin(want - g.rotation.y), Math.cos(want - g.rotation.y)) * (1 - Math.exp(-dt * 6));
+        moving = true;
+      }
+    }
+  }
+  if (!moving && guide.state !== 'dentro') { // wait, turned toward the traveler
+    const want = Math.atan2(me.x - g.position.x, me.z - g.position.z);
+    g.rotation.y += Math.atan2(Math.sin(want - g.rotation.y), Math.cos(want - g.rotation.y)) * (1 - Math.exp(-dt * 3));
+  }
+  guide.moving += ((moving ? 1 : 0) - guide.moving) * (1 - Math.exp(-dt * 6));
+  guide.phase += dt * 7 * guide.moving;
+  g.position.y = Math.abs(Math.sin(guide.phase)) * 0.03 * guide.moving;
+  g.rotation.z = Math.sin(guide.phase) * 0.025 * guide.moving;
+  g.scale.y = 1 + 0.008 * Math.sin(t * 1.6);
+  hangUpright(guide.lantern);
+  guide.lantern.rotateX(Math.sin(guide.phase * 2) * 0.12 * guide.moving);
+}
+
+// ---------- falling snow and footprints (outside) ----------
+let seed = 3;
+const rand = () => ((seed = Math.imul(seed ^ (seed >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967295;
+// The storm: flakes are short streaks blown by gusting wind, plus snow skimming the ground.
+const SNOW = reduceMotion ? 900 : coarse ? 2200 : 4200, DRIFT = reduceMotion ? 0 : coarse ? 260 : 480;
+const flakes = Array.from({ length: SNOW + DRIFT }, (_, i) => ({
+  x: (rand() - 0.5) * 26, y: i < SNOW ? rand() * 10 : rand() * 0.45, z: (rand() - 0.5) * 26,
+  k: 0.7 + rand() * 0.6, low: i >= SNOW,
+}));
+// Falling flakes are soft round points (lines read as rain); only the ground drift streaks.
+const flakeTex = (() => {
+  const c = Object.assign(document.createElement('canvas'), { width: 32, height: 32 }), g = c.getContext('2d');
+  const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.45, 'rgba(255,255,255,0.8)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(c);
+})();
+const snow = new THREE.Group();
+const pr = renderer.getPixelRatio();
+const flakeLayers = [[0, Math.floor(SNOW * 0.65), 3.2], [Math.floor(SNOW * 0.65), SNOW, 5.5]].map(([a, b, size]) => {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((b - a) * 3), 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#eef3fa', size: size * pr, sizeAttenuation: false, map: flakeTex, transparent: true, opacity: 0.9, depthWrite: false, fog: false }));
+  pts.frustumCulled = false; snow.add(pts);
+  return { a, b, geo };
+});
+const snowGeo = new THREE.BufferGeometry();
+snowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Math.max(1, DRIFT) * 6), 3));
+const snowLines = new THREE.LineSegments(snowGeo, new THREE.LineBasicMaterial({ color: '#dfe8f4', transparent: true, opacity: 0.4, depthWrite: false }));
+snowLines.frustumCulled = false;
+snow.add(snowLines);
+scene.add(snow);
+const stormEl = document.getElementById('storm');
+let gust = 1, whiteout = snap ? 0 : 1; // the scene opens inside the blizzard and clears
+function windAt(t) {
+  const g = 0.55 + 0.3 * Math.sin(t * 0.31) + 0.45 * Math.max(0, Math.sin(t * 0.83 + 1.7)) ** 3 + 0.12 * Math.sin(t * 2.3);
+  return reduceMotion ? 0.7 : Math.max(0.35, g);
+}
+
+const prints = new THREE.Group();
+scene.add(prints);
+const printGeo = new THREE.CircleGeometry(0.06, 6).rotateX(-Math.PI / 2).scale(1, 1, 1.7);
+const printList = Array.from({ length: 60 }, () => {
+  const m = new THREE.Mesh(printGeo, new THREE.MeshBasicMaterial({ color: '#7f8ea6', transparent: true, opacity: 0, depthWrite: false }));
+  prints.add(m);
+  return { m, age: 99 };
+});
+let printIdx = 0, lastStep = 0;
+
+// ---------- UI ----------
+const FRAMING = { mago: 1.35, mesa: 1.2, grimorio: 1.55, ventana: 1.4 }; // relative to VIEW_IN
+const FRAMING_NARROW = { mago: 1.55, mesa: 1.55, grimorio: 1.75, ventana: 1.7 };
+const right = new THREE.Vector3(1, 0, -1).normalize();
+const up = new THREE.Vector3().crossVectors(right, DIR).normalize().negate();
+let focused = null;
+const camGoal = { target: new THREE.Vector3(), zoom: 1 };
+// Inside the camera follows like outside, a little closer; it stays within the room.
+const VIEW_IN = 4.4;
+function insideTarget(p) {
+  return new THREE.Vector3(THREE.MathUtils.clamp(p.x, -0.9, 1.0) * 0.8, 1.0, THREE.MathUtils.clamp(p.z, -0.9, 1.0) * 0.8);
+}
+function focus(id) {
+  focused = id;
+  const narrow = innerWidth <= 720;
+  const zoom = (narrow ? FRAMING_NARROW : FRAMING)[id];
+  const viewH = innerWidth / innerHeight < 1 ? VIEW_IN * 0.8 / (innerWidth / innerHeight) : VIEW_IN;
+  const viewW = viewH * innerWidth / innerHeight;
+  const goal = byId[id].center.clone();
+  // The wizard talks in the dialogue box; the others open a paper sheet in the middle of the
+  // screen, so the camera only leans in and the room stays around the sheet as context.
+  if (id === 'mago') goal.addScaledVector(up, -(viewH / zoom) * 0.14);
+  camGoal.target.copy(goal);
+  camGoal.zoom = id === 'mago' ? zoom : 1 + (zoom - 1) * 0.45;
+}
+function unfocus() { focused = null; }
+
+let selectedMission = null;
+const visited = !!localStorage.getItem('fr0ste-visto');
+let greeted = false; // the wizard welcomes you on your first entry of each visit
+const ui = initUI({
+  focus, unfocus, useIntro: false,
+  onMission: id => { selectedMission = id ?? null; },
+  beforeOpen(id) {
+    // Opened from the keyboard list or the wizard's words: bring the traveler to the object.
+    if (area !== 'dentro') { setArea('dentro'); outside.setDoor(false); }
+    const spot = SPOTS[id];
+    if (!spot.near(traveler.root.position)) {
+      traveler.root.position.copy(spot.stand(traveler.root.position));
+      controls.stop();
+    }
+    const f = spot.face.clone().sub(traveler.root.position);
+    traveler.root.rotation.y = Math.atan2(f.x, f.z);
+    pendingOpen = null;
+    cabin.setBook(id === 'grimorio');
+    if (id === 'mesa') sound.play('pergamino');
+    if (id === 'ventana') sound.play('cuervo');
+  },
+  onClose() { cabin.setBook(false); },
+});
+
+const hintEl = document.getElementById('hint');
+function setHint(text) { hintEl.textContent = text; hintEl.classList.remove('hidden'); clearTimeout(setHint.t); setHint.t = setTimeout(() => hintEl.classList.add('hidden'), 9000); }
+
+// ---------- moving between areas ----------
+let fade = 0, fadeGoal = 0, transit = null;
+function goThroughDoor(next) {
+  sound.play('puerta-abrir');
+  if (transit) return;
+  transit = { next, phase: 'out' };
+  fadeGoal = 1;
+  controls.stop();
+}
+function finishTransit() {
+  const next = transit.next;
+  setArea(next);
+  const r = traveler.root;
+  if (next === 'dentro') {
+    r.position.copy(IN.spawn); r.rotation.y = 0;
+    doorInOpen = 1; doorInGoal = 0;
+    outside.setDoor(false);
+  } else {
+    r.position.copy(DOOR_SPAWN); r.rotation.y = 0;
+    outside.setDoor(true);
+    setTimeout(() => outside.setDoor(false), 900);
+  }
+  snapCamera();
+  transit.phase = 'in';
+  fadeGoal = 0;
+  if (next === 'dentro' && !greeted) {
+    greeted = true;
+    localStorage.setItem('fr0ste-visto', '1');
+    setTimeout(welcome, 700);
+  }
+}
+
+// First time through the door: the wizard explains the cabin before anything opens.
+function welcome() {
+  if (ui.busy || ui.panelOpen) return;
+  controls.stop();
+  ui.say({
+    speaker: 'El Mago',
+    lines: [
+      'Pasa, sacúdete la nieve. Aquí el viento no entra.',
+      `Buscas a ${PERSON.name.split(' ')[0]}. No está aquí, pero dejó todo lo que hace falta para conocerlo.`,
+      'En la mesa, los mapas de sus misiones. En el grimorio, lo que sabe hacer. Y el cuervo de la ventana le lleva tus mensajes.',
+      coarse
+        ? 'Toca lo que brille y caminarás hasta ello. Si tienes prisa, la brújula de arriba lo resume todo.'
+        : 'Haz clic en lo que brille, o acércate y pulsa E. Si tienes prisa, el Viaje rápido lo resume todo.',
+    ],
+    options: [{ text: `¿Quién es ${PERSON.name.split(' ')[0]}?`, id: 'quien' }, { text: 'Echaré un vistazo', id: 'mirar' }],
+    onOption: o => { if (o.id === 'quien') ui.open('mago', { node: 'quien' }); },
+  });
+}
+
+function startIntro() {
+  guide.state = 'hablando';
+  ui.say({
+    speaker: INTRO.speaker, lines: INTRO.lines ?? [INTRO.text],
+    // Recruiters in a hurry get a way out on the very first screen: everything, summarized.
+    options: [{ text: INTRO.action }, { text: 'Sin tiempo para el camino: ver su información resumida', travel: true }],
+    onOption: o => {
+      guide.state = 'guia';
+      if (o.travel) { ui.openTravel(); hideTravelTip(); showCoach(); return; }
+      showCoach();
+    },
+  });
+  skipTip.classList.add('show');
+  travelTip.classList.add('show');
+}
+
+// ---------- onboarding: how to move, and how to skip the walk ----------
+const coachEl = document.getElementById('coach');
+const skipTip = document.getElementById('skip-tip');
+const travelTip = document.getElementById('travel-tip');
+function hideTravelTip() { travelTip.classList.remove('show'); }
+document.getElementById('travel-btn').addEventListener('click', hideTravelTip);
+const coach = { on: false, walked: 0 };
+function showCoach() { coachEl.hidden = false; requestAnimationFrame(() => coachEl.classList.add('show')); coach.on = true; coach.walked = 0; }
+function hideCoach() {
+  if (!coach.on) return;
+  coach.on = false; coachEl.classList.remove('show'); setTimeout(() => { coachEl.hidden = true; }, 600);
+}
+function hideSkipTip() { skipTip.classList.remove('show'); }
+const KEYMAP = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+addEventListener('keydown', e => { const k = KEYMAP[e.code]; if (k) coachEl.querySelector(`[data-k="${k}"]`).classList.add('on'); });
+addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) coachEl.querySelector(`[data-k="${k}"]`).classList.remove('on'); });
+
+document.getElementById('skip').addEventListener('click', () => {
+  hideCoach(); hideSkipTip(); hideTravelTip();
+  guide.state = 'dentro';
+  if (ui.busy) ui.close();
+  goThroughDoor('dentro');
+});
+
+// ---------- interaction prompt ----------
+const promptEl = document.getElementById('prompt');
+let near = null; // { id, anchor, verb, act }
+function currentNear() {
+  const p = traveler.root.position;
+  if (area === 'dentro') {
+    // Nearest wins, but what the traveler is facing counts: turn toward the wizard and he answers.
+    const ry = traveler.root.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry);
+    const score = k => { const f = SPOTS[k].face, dx = f.x - p.x, dz = f.z - p.z, d = Math.hypot(dx, dz) || 1; return SPOTS[k].dist(p) - 0.45 * (dx * fx + dz * fz) / d; };
+    const id = ['mago', 'mesa', 'grimorio', 'ventana'].filter(k => SPOTS[k].near(p)).sort((a, b) => score(a) - score(b))[0];
+    if (id) return { id, anchor: byId[id].center.clone().add(new THREE.Vector3(0, 0.75, 0)), verb: SPOTS[id].verb, act: () => ui.open(id) };
+    if (p.z < -1.45 && p.x > -0.75 && p.x < 0.35) return { id: 'salir', anchor: new THREE.Vector3(-0.2, 2.3, -1.9), verb: 'Salir a la tormenta', act: () => goThroughDoor('fuera') };
+    return null;
+  }
+  if (guide.obj.visible && guide.obj.position.distanceTo(p) < 1.6) return { id: 'guia', anchor: guide.obj.position.clone().add(new THREE.Vector3(0, 2.3, 0)), verb: 'Hablar', act: guideSpeaks };
+  if (outside.nearDoor(p)) return { id: 'puerta', anchor: outside.doorCenter.clone().add(new THREE.Vector3(0, 1.3, 0)), verb: 'Entrar', act: () => goThroughDoor('dentro') };
+  return null;
+}
+promptEl.addEventListener('click', () => near?.act());
+addEventListener('keydown', e => {
+  if (e.target.closest?.('input, textarea, button, a, [role=dialog]') && e.target !== document.body) return;
+  if ((e.code === 'KeyE' || e.key === 'Enter') && near && !ui.busy && !transit) { e.preventDefault(); near.act(); }
+});
+
+// ---------- hover label (desktop) ----------
+const label = document.getElementById('label');
+let hoverId = null;
+renderer.domElement.addEventListener('pointermove', e => {
+  if (coarse || ui.busy || area !== 'dentro') { hoverId = null; return; }
+  const h = pickAt(e)?.object.userData.hotspot;
+  hoverId = h?.id ?? null;
+  label.style.left = `${e.clientX}px`; label.style.top = `${e.clientY}px`;
+});
+
+// ---------- start ----------
+function snapCamera() {
+  const p = traveler.root.position;
+  if (area === 'dentro') { cam.target.copy(insideTarget(p)); cam.view = VIEW_IN; }
+  else { cam.target.set(p.x, 0.8, p.z); cam.view = 6.2; }
+  cam.zoom = 1;
+}
+const startInside = params.has('dentro') || params.has('foco'); // the storm always plays; 'Saltar al refugio' skips it
+setArea(startInside ? 'dentro' : 'fuera');
+if (startInside) {
+  guide.state = 'dentro'; guide.obj.visible = false;
+  traveler.root.position.copy(IN.spawn);
+} else {
+  traveler.root.position.copy(START);
+  traveler.root.rotation.y = Math.atan2(GUIDE_START.x - START.x, GUIDE_START.z - START.z);
+  if (!params.has('guia')) setTimeout(startIntro, 900);
+}
+if (params.has('x')) traveler.root.position.set(+params.get('x'), 0, +params.get('z'));
+if (params.has('ry')) traveler.root.rotation.y = +params.get('ry');
+if (params.has('guia')) { guide.state = 'guia'; guide.i = +params.get('guia'); guide.obj.position.copy(GUIDE_PATH[Math.max(0, guide.i - 1)]); }
+snapCamera();
+if (params.has('foco')) setTimeout(() => ui.open(params.get('foco'), { mission: params.get('mision') ?? undefined }), 60);
+
+// ---------- loop ----------
+const debugEl = params.has('debug') ? Object.assign(document.body.appendChild(document.createElement('pre')), { id: 'debug' }) : null;
+if (params.has('libro')) { const a = cabin.root.getObjectByName('grimorio').userData.anim; a.open = a.goal = +params.get('libro'); } // pose the book for screenshots
+if (params.has('bienvenida')) setTimeout(welcome, 300);
+if (params.has('ir')) { const [x, z] = params.get('ir').split(',').map(Number); setTimeout(() => controls.goTo(new THREE.Vector3(x, 0, z)), 200); }
+let stepDist = 0;
+{ // the outside door creaks when it swings open, thuds when it closes
+  const set = outside.setDoor.bind(outside); let open = false;
+  outside.setDoor = v => { if (v !== open && area === 'fuera') sound.play(v ? 'puerta-abrir' : 'puerta-cerrar', 0.6); open = v; set(v); };
+}
+{ // a quill scratches while the dialogue writes itself
+  const line = document.querySelector('#dialog .line'); let len = 0;
+  new MutationObserver(() => { const n = line.textContent.length; if (n > len && n % 2 === 0) sound.scratch(); len = n; })
+    .observe(line, { childList: true, characterData: true, subtree: true });
+}
+const clock = new THREE.Clock();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  controls.enabled = !ui.busy && !transit;
+  const speed = controls.update(dt);
+  if (coach.on && (coach.walked += speed * dt) > 3.5) hideCoach(); // a few steps in, they've got it
+  if (skipTip.classList.contains('show') && area === 'dentro') { hideSkipTip(); hideTravelTip(); }
+  traveler.update(dt, speed);
+  if ((stepDist += speed * dt) > 0.62) { stepDist = 0; sound.step(area === 'fuera' ? 'nieve' : 'madera'); } // one sound per stride
+  if (area === 'fuera') { // the cloak and scarf take the wind
+    traveler.cloakPivot.rotation.x += gust * (0.06 + 0.04 * Math.sin(t * 9.1));
+    traveler.tail.rotation.z += gust * 0.25 * Math.sin(t * 11.3) ;
+    traveler.tail.rotation.y += gust * 0.3;
+  }
+  const p = traveler.root.position;
+
+  // Door triggers.
+  if (!transit) {
+    if (area === 'fuera') {
+      outside.setDoor(outside.nearDoor(p) || (guide.state === 'guia' && guide.i >= GUIDE_PATH.length - 1));
+      if (outside.inDoorway(p)) goThroughDoor('dentro');
+    } else {
+      doorInGoal = p.z < -1.2 && p.x > -0.9 && p.x < 0.5 ? 1 : 0;
+      if (p.z < -1.74 && p.x > -0.65 && p.x < 0.25) goThroughDoor('fuera');
+    }
+  }
+  doorInOpen += (doorInGoal - doorInOpen) * (1 - Math.exp(-dt * 6));
+  doorPivotIn.rotation.y = -doorInOpen * 1.3;
+
+  // Walking to a clicked object, then opening it.
+  if (pendingOpen && !ui.busy) {
+    if (SPOTS[pendingOpen.id].near(p) && (speed < 0.3 || !controls.target)) {
+      const { id, mission } = pendingOpen;
+      pendingOpen = null;
+      controls.stop();
+      ui.open(id, { mission });
+    } else if (!controls.target && speed < 0.05) pendingOpen = null;
+  }
+
+  // Fade between areas.
+  fade += (fadeGoal - fade) * (1 - Math.exp(-dt * (reduceMotion ? 40 : 9)));
+  if (transit?.phase === 'out' && fade > 0.95) finishTransit();
+  else if (transit?.phase === 'in' && fade < 0.05) transit = null;
+  document.getElementById('fade').style.opacity = fade.toFixed(3);
+
+  if (area === 'fuera') {
+    outside.update(t, dt);
+    updateGuide(dt, t);
+    // Footprints.
+    const step = Math.floor(traveler.phase / Math.PI);
+    if (step !== lastStep) {
+      lastStep = step;
+      const pr = printList[printIdx++ % printList.length];
+      pr.m.position.copy(p).add(new THREE.Vector3((step % 2 ? 1 : -1) * 0.09, 0, 0).applyQuaternion(traveler.root.quaternion)).setY(0.06);
+      pr.m.rotation.y = traveler.root.rotation.y;
+      pr.age = 0;
+    }
+    for (const pr of printList) { pr.age += dt; pr.m.material.opacity = Math.max(0, 0.5 * (1 - pr.age / 8)); }
+    // Trees that hide the traveler turn see-through.
+    for (const tr of outside.trees) {
+      const dx = tr.x - p.x, dz = tr.z - p.z;
+      const along = (dx + dz) / Math.SQRT2, across = Math.abs(dx - dz) / Math.SQRT2;
+      const hides = along > -0.3 && along < 3.2 * tr.s + 1 && across < 0.9 * tr.s + 0.3;
+      tr.fade += ((hides ? 0.22 : 1) - tr.fade) * (1 - Math.exp(-dt * 8));
+      for (const m of tr.mats) { m.opacity = tr.fade; m.depthWrite = tr.fade > 0.95; }
+    }
+    moonOut.position.copy(p).add(new THREE.Vector3(-6, 11, -4));
+    moonOut.target.position.copy(p);
+    // Wind: gusts push the snow sideways, close the fog in and bend the pines.
+    gust += (windAt(t) - gust) * (1 - Math.exp(-dt * 2));
+    sound.setWind(gust);
+    const sp = snowGeo.attributes.position.array;
+    for (const L of flakeLayers) {
+      const arr = L.geo.attributes.position.array;
+      for (let i = L.a; i < L.b; i++) { const f = flakes[i], j = (i - L.a) * 3; arr[j] = f.x; arr[j + 1] = f.y; arr[j + 2] = f.z; }
+      L.geo.attributes.position.needsUpdate = true;
+    }
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      const vx = (f.low ? 5.5 : 2.6 + Math.sin(t * 2 + i) * 0.6) * gust * f.k, vz = (f.low ? 2.2 : 1.0) * gust * f.k;
+      const vy = f.low ? Math.sin(t * 3 + i) * 0.15 : -(0.9 + 0.4 * f.k) + Math.sin(t * 1.5 + i * 0.7) * 0.3;
+      f.x += vx * dt; f.y += vy * dt; f.z += vz * dt;
+      if (f.low) { if (f.y < 0.02 || f.y > 0.5) f.y = 0.05 + rand() * 0.4; }
+      else if (f.y < 0) f.y += 10;
+      if (f.x - p.x > 13) f.x -= 26; if (f.x - p.x < -13) f.x += 26;
+      if (f.z - p.z > 13) f.z -= 26; if (f.z - p.z < -13) f.z += 26;
+      if (!f.low) continue;
+      const tl = 0.08, j = i - SNOW; // drift streak length follows speed
+      sp[j * 6] = f.x; sp[j * 6 + 1] = f.y; sp[j * 6 + 2] = f.z;
+      sp[j * 6 + 3] = f.x - vx * tl; sp[j * 6 + 4] = f.y - vy * tl; sp[j * 6 + 5] = f.z - vz * tl;
+    }
+    snowGeo.attributes.position.needsUpdate = true;
+    scene.fog.near = 21.5 - gust * 2.5; scene.fog.far = 40.5 - gust * 2.5; // camera sits 30 m away
+    for (const tr of outside.trees) {
+      const w = Math.sin(t * 1.7 + tr.x * 0.7 + tr.z * 0.3) * 0.5 + 0.5;
+      tr.g.rotation.x = gust * 0.035 * w / tr.s; tr.g.rotation.z = -gust * 0.05 * w / tr.s;
+    }
+    whiteout = Math.max(0, whiteout - dt * 0.4);
+    stormEl.style.opacity = Math.min(1, whiteout + Math.max(0, gust - 0.75) * 0.55).toFixed(3);
+  } else {
+    cabin.update(t);
+    // The traveler's lantern wakes what's near; the object in reach glows fully.
+    for (const h of cabin.hotspots) {
+      let goal;
+      if (focused) goal = h.id === focused ? 0.45 : 0;
+      else if (near?.id === h.id || hoverId === h.id) goal = 1;
+      else goal = Math.max(0, 1 - Math.hypot(h.center.x - p.x, h.center.z - p.z) / 2.6) * 0.4 + (coarse ? 0.15 + 0.15 * Math.sin(t * 2.2 + h.center.x) : 0);
+      h.glow = THREE.MathUtils.lerp(h.glow ?? 0, goal, 0.15);
+      for (const m of h.materials) {
+        const chosen = selectedMission && m.userData.mission === selectedMission ? 1.4 : 0;
+        const dim = selectedMission && m.userData.mission && !chosen ? 0.4 : 1;
+        m.emissiveIntensity = m.userData.base + (h.glow * 1.3 * dim + chosen) * (m.userData.gain ?? 1);
+      }
+    }
+  }
+
+  // Prompt above whatever is in reach.
+  const wasNear = near?.id;
+  near = ui.busy || transit ? null : currentNear();
+  if (near && near.id !== wasNear) sound.chime();
+  if (near) {
+    const v = near.anchor.clone().project(camera);
+    const half = promptEl.offsetWidth / 2 + 10; // keep the whole prompt on screen
+    promptEl.style.left = `${THREE.MathUtils.clamp((v.x + 1) / 2 * innerWidth, half, innerWidth - half)}px`;
+    promptEl.style.top = `${THREE.MathUtils.clamp((1 - v.y) / 2 * innerHeight, promptEl.offsetHeight + 70, innerHeight - 20)}px`;
+    const html = `${coarse ? '' : '<kbd>E</kbd>'}${near.verb}`;
+    if (promptEl.innerHTML !== html) promptEl.innerHTML = html;
+  }
+  promptEl.classList.toggle('show', !!near);
+  label.style.opacity = hoverId && !near ? 1 : 0;
+  if (hoverId) label.textContent = HOTSPOT_LABELS[hoverId];
+  document.body.style.cursor = hoverId ? 'pointer' : 'default';
+
+  // Camera: follow outside; inside, frame the room with a little drift, or the focused object.
+  const k = snap ? 1 : 1 - Math.exp(-dt * 4);
+  if (area === 'dentro') {
+    const goalT = focused ? camGoal.target : insideTarget(p);
+    cam.target.lerp(goalT, k);
+    cam.zoom += ((focused ? camGoal.zoom : 1) - cam.zoom) * k;
+    cam.view += (VIEW_IN - cam.view) * k;
+  } else {
+    cam.target.lerp(new THREE.Vector3(p.x, 0.8, p.z), k);
+    cam.zoom += (1 - cam.zoom) * k;
+    cam.view += (6.2 - cam.view) * k;
+  }
+  placeCamera();
+  renderer.render(scene, camera);
+  if (debugEl) debugEl.textContent = JSON.stringify({ area, transit: transit?.phase ?? null, fade: +fade.toFixed(2), x: +p.x.toFixed(2), z: +p.z.toFixed(2), guide: guide.state, gi: guide.i, busy: ui.busy, near: near?.id ?? null, target: controls.target ? [+controls.target.x.toFixed(2), +controls.target.z.toFixed(2)] : null, obs: obstacles.map(o => [o.x, o.z, o.r, Math.hypot(o.x - p.x, o.z - p.z) - o.r]).sort((a, b) => a[3] - b[3])[0], wall: walls.map(w => { const ex = w.bx - w.ax, ez = w.bz - w.az, t = Math.max(0, Math.min(1, ((p.x - w.ax) * ex + (p.z - w.az) * ez) / (ex * ex + ez * ez))); return [w.ax, w.az, w.bx, w.bz, +Math.hypot(p.x - w.ax - ex * t, p.z - w.az - ez * t).toFixed(2)]; }).sort((a, b) => a[4] - b[4]).slice(0, 2), vel: +controls.velocity.length().toFixed(2) });
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
 </html>
