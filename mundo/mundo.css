@@ -1,0 +1,173 @@
+/* World-only additions on top of ../cabana/ui.css */
+
+#prompt {
+  position: fixed; z-index: 6; left: 0; top: 0; display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px 6px 8px; font-size: 17px; color: var(--ambar);
+  background: rgba(7, 11, 20, 0.86); border: 1px solid rgba(242, 165, 65, 0.5); border-radius: 2px;
+  transform: translate(-50%, -100%); opacity: 0; pointer-events: none; transition: opacity 0.18s;
+  white-space: nowrap;
+}
+#prompt.show { opacity: 1; pointer-events: auto; }
+#prompt kbd {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px;
+  font: 600 13px var(--sans); color: var(--noche); background: var(--ambar); border-radius: 2px;
+}
+@media (pointer: coarse) { #prompt kbd { display: none; } #prompt { padding: 10px 16px; font-size: 18px; } }
+
+#fade { position: fixed; z-index: 8; inset: 0; background: var(--noche); opacity: 0; pointer-events: none; }
+
+#skip {
+  position: fixed; z-index: 6; top: 18px; left: 20px; padding: 8px 12px; font-size: 15px; color: var(--niebla);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+#skip[hidden] { display: none; }
+
+/* The keyboard object list sits below the skip link when both exist. */
+#objects-nav { top: 60px; }
+
+/* Controls hint never competes with a dialogue box. */
+body:has(#dialog:not([hidden])) #hint, body.panel-open #hint { opacity: 0; }
+
+/* ---------- onboarding ---------- */
+#skip { color: var(--escarcha); }
+#skip-tip {
+  position: fixed; z-index: 6; top: 52px; left: 34px; display: flex; align-items: flex-start; gap: 6px;
+  color: var(--ambar); opacity: 0; transform: translateY(6px); transition: opacity 0.6s, transform 0.6s; pointer-events: none;
+}
+#skip-tip.show { opacity: 1; transform: none; }
+#skip-tip svg { width: 70px; height: 48px; flex: none; }
+#skip-tip p { max-width: 200px; margin: 30px 0 0; font: italic 500 17px/1.3 var(--serif); color: var(--escarcha); }
+#skip-tip.show .draw { stroke-dasharray: 110; stroke-dashoffset: 110; animation: draw 0.9s 0.3s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+body:has(#skip[hidden]) #skip-tip { display: none; }
+
+#coach {
+  position: fixed; z-index: 5; left: 50%; bottom: 40px; display: flex; align-items: center; gap: 18px;
+  padding: 14px 22px; background: rgba(7, 11, 20, 0.78); border: 1px solid var(--pizarra); border-radius: 3px;
+  transform: translate(-50%, 8px); opacity: 0; transition: opacity 0.5s, transform 0.5s;
+}
+#coach.show { opacity: 1; transform: translate(-50%, 0); }
+#coach[hidden] { display: none; }
+#coach p { margin: 0; font: 500 18px/1.3 var(--sans); color: var(--escarcha); }
+#coach p span { font: italic 500 16px var(--serif); color: var(--niebla); }
+#coach .keys { display: grid; grid-template-columns: repeat(3, 30px); grid-template-rows: 30px 30px; gap: 4px; }
+#coach kbd {
+  display: grid; place-items: center; font: 600 15px var(--sans); color: var(--escarcha);
+  border: 1px solid var(--niebla); border-bottom-width: 3px; border-radius: 3px; transition: background 0.1s, color 0.1s;
+}
+#coach kbd[data-k="up"] { grid-column: 2; }
+#coach kbd[data-k="left"] { grid-column: 1; grid-row: 2; }
+#coach kbd[data-k="down"] { grid-column: 2; grid-row: 2; }
+#coach kbd[data-k="right"] { grid-column: 3; grid-row: 2; }
+#coach kbd.on { background: var(--ambar); border-color: var(--ambar); color: var(--noche); }
+#coach .tap, #coach .touch { display: none; }
+#coach .tap { position: relative; width: 34px; height: 34px; flex: none; }
+#coach .tap i { position: absolute; inset: 9px; border-radius: 50%; background: var(--escarcha); }
+#coach .tap::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ambar); animation: ping 1.6s ease-out infinite; }
+@keyframes ping { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.2); opacity: 0; } }
+@media (pointer: coarse) {
+  #coach .keys, #coach .desk { display: none; }
+  #coach .tap, #coach .touch { display: block; }
+  #coach { width: max-content; max-width: 88vw; bottom: 28px; }
+  #skip-tip { left: 24px; }
+  #skip-tip p { font-size: 16px; max-width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #skip-tip.show .draw { animation: none; stroke-dashoffset: 0; }
+  #coach .tap::after { animation: none; transform: scale(1); }
+}
+
+/* Blizzard: white rushing in from the edges on each gust; fully white when the page opens. */
+#storm {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 1;
+  background: radial-gradient(ellipse 75% 70% at 50% 52%, rgba(196, 210, 230, 0) 30%, rgba(196, 210, 230, 0.4) 82%, rgba(214, 225, 240, 0.75) 100%);
+}
+#storm[hidden] { display: none; }
+
+/* ---------- panels as an old paper sheet in the middle of the screen ---------- */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 6; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(4, 7, 13, 0.45), rgba(4, 7, 13, 0.82));
+  opacity: 0; transition: opacity 0.4s;
+}
+body.panel-open::after { opacity: 1; }
+body #panel {
+  --tinta: #2c2217; --tinta-suave: #6a5840; --tinta-viva: #94500f; --linea: rgba(92, 70, 40, 0.28);
+  top: 50%; left: 50%; right: auto; bottom: auto; width: min(680px, 92vw); max-height: 86vh; height: auto;
+  padding: 58px 58px 46px; color: var(--tinta); border: 0;
+  border-radius: 5px 14px 7px 12px / 12px 6px 14px 8px;
+  background:
+    radial-gradient(ellipse 60% 40% at 18% 12%, rgba(255, 248, 225, 0.55), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 78%, rgba(150, 105, 50, 0.16), transparent 70%),
+    linear-gradient(170deg, #eadfc3, #dccaa3 55%, #d2bd92);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), inset 0 0 70px rgba(110, 75, 35, 0.42), inset 0 0 8px rgba(80, 50, 20, 0.5);
+  transform: translate(-50%, -46%) rotate(-0.6deg) scale(0.97); opacity: 0; visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s, visibility 0.45s;
+  scrollbar-color: rgba(92, 70, 40, 0.45) transparent;
+}
+body #panel.open { transform: translate(-50%, -50%) rotate(-0.6deg); opacity: 1; visibility: visible; }
+#panel .close { top: 18px; right: 20px; color: var(--tinta-viva); border-color: rgba(148, 80, 15, 0.45); }
+#panel .close:hover { background: rgba(148, 80, 15, 0.1); }
+#panel h2 { color: var(--tinta); font-size: 38px; }
+#panel h3 { color: var(--tinta); }
+#panel .lede, #panel .note, .scroll-meta, .scroll dt { color: var(--tinta-suave); }
+#panel p, .scroll dd { color: var(--tinta); }
+#panel h2 + .lede { padding-bottom: 18px; border-bottom: 1px solid var(--linea); }
+.back, .copy, .missions .t, .glyph { color: var(--tinta-viva); }
+.missions button:hover, .missions button:focus-visible { border-color: rgba(148, 80, 15, 0.35); background: rgba(148, 80, 15, 0.08); }
+.missions .m { color: var(--tinta-suave); }
+.stack li { color: var(--tinta); }
+.stack li::before { color: var(--tinta-suave); }
+.links a { color: var(--tinta-viva); border-bottom-color: rgba(148, 80, 15, 0.4); }
+form.letter label { color: var(--tinta-suave); }
+form.letter input, form.letter textarea { color: var(--tinta); background: rgba(255, 250, 232, 0.5); border-color: rgba(92, 70, 40, 0.4); }
+form.letter input:focus, form.letter textarea:focus { border-color: var(--tinta-viva); }
+
+/* grimoire on paper: studies as inked notes, runes as a dash-separated line per school */
+.studies li { background: rgba(120, 88, 40, 0.07); border-color: var(--linea); border-left-color: var(--tinta-suave); }
+.studies strong { color: var(--tinta); }
+.studies span { color: var(--tinta-suave); }
+.school { border-top-color: var(--linea); }
+.school h4 { color: var(--tinta); }
+.school h4 small, .school .rune { color: var(--tinta-suave); }
+.chips { display: block; font-size: 17px; line-height: 1.7; }
+.chips li { display: inline; padding: 0; background: none; border: 0; color: var(--tinta); font-size: inherit; white-space: nowrap; } /* a rune never splits; lines break between runes */
+.chips li:not(:last-child)::after { content: ' -'; color: var(--tinta-suave); } /* the dash stays at the end of a line, never opens one */
+
+@media (max-width: 720px) {
+  body #panel { width: 94vw; max-height: 84vh; padding: 52px 22px 28px; }
+  #panel h2 { font-size: 32px; }
+}
+
+/* Sound toggle, left of Viaje rápido. */
+#sound-btn {
+  position: fixed; z-index: 6; top: 18px; right: 190px; display: grid; place-items: center; width: 40px; height: 40px;
+  color: var(--ambar); border: 1px solid rgba(242, 165, 65, 0.35); border-radius: 50%; background: rgba(7, 11, 20, 0.6);
+}
+#sound-btn:hover { background: var(--ambar-tenue); }
+#sound-btn svg { width: 20px; height: 20px; }
+#sound-btn .mute { display: none; }
+#sound-btn.off { color: var(--niebla); border-color: var(--pizarra); }
+#sound-btn.off .waves { display: none; }
+#sound-btn.off .mute { display: block; }
+@media (max-width: 720px) { #sound-btn { right: 76px; } }
+
+/* Fast travel, pointed out during the storm for visitors who only want the facts. */
+#travel-tip {
+  position: fixed; z-index: 6; top: 52px; right: 60px; display: flex; align-items: flex-start; gap: 6px;
+  color: var(--ambar); opacity: 0; transform: translateY(6px); transition: opacity 0.6s, transform 0.6s; pointer-events: none;
+}
+#travel-tip.show { opacity: 1; transform: none; }
+#travel-tip svg { width: 70px; height: 48px; flex: none; }
+#travel-tip p { max-width: 220px; margin: 30px 0 0; text-align: right; font: italic 500 17px/1.3 var(--serif); color: var(--escarcha); }
+#travel-tip.show .draw { stroke-dasharray: 110; stroke-dashoffset: 110; animation: draw 0.9s 0.6s ease-out forwards; }
+body:has(#travel-tip.show) #travel-btn { animation: beckon 2.4s ease-in-out infinite; }
+@keyframes beckon { 50% { box-shadow: 0 0 0 6px rgba(242, 165, 65, 0.18), 0 0 22px rgba(242, 165, 65, 0.35); } }
+@media (pointer: coarse), (max-width: 720px) {
+  #travel-tip { right: 24px; }
+  #travel-tip p { font-size: 16px; max-width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #travel-tip.show .draw { animation: none; stroke-dashoffset: 0; }
+  body:has(#travel-tip.show) #travel-btn { animation: none; box-shadow: 0 0 0 3px rgba(242, 165, 65, 0.3); }
+}
